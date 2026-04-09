@@ -1,0 +1,105 @@
+/* Scanlines */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  contain: strict;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+}
+
+/* Vignette */
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  contain: strict;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    transparent 30%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+
+/* Sweep line */
+.crt-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  z-index: 12;
+  pointer-events: none;
+  will-change: top;
+  contain: layout style;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 255, 65, 0.018),
+    transparent
+  );
+  animation: crt-sweep-anim 11s linear infinite;
+}
+
+@keyframes crt-sweep-anim {
+  from { top: -120px; }
+  to { top: 100%; }
+}
+
+/* Glitch text effect */
+.crt-glitch {
+  animation: crt-glitch-anim 12s infinite;
+}
+
+@keyframes crt-glitch-anim {
+  0%, 92%, 97%, 100% {
+    transform: none;
+    color: #1a6625;
+    text-shadow: none;
+  }
+  93% {
+    transform: translateX(2px);
+    color: #ff79c6;
+    text-shadow: 0 0 6px #ff79c6;
+  }
+  95% {
+    transform: translateX(-1px);
+    color: #8be9fd;
+    text-shadow: 0 0 6px #8be9fd;
+  }
+  96% {
+    transform: none;
+    color: #1a6625;
+  }
+}
+
+/* Pulse dot */
+.crt-pulse {
+  animation: crt-pulse-anim 2.2s ease-in-out infinite;
+}
+
+@keyframes crt-pulse-anim {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.7);
+  }
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+/* Glow */
+.crt-glow {
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+
+.crt-glow-strong {
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.6), 0 0 40px rgba(0, 255, 65, 0.25);
+}

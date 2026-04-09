@@ -1,0 +1,344 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{position:relative;width:100%;height:660px;background:#000;border-radius:12px;overflow:hidden;font-family:'Courier New',monospace;cursor:default}
+#mc{position:absolute;inset:0;z-index:0}
+.vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 30%,rgba(0,0,0,.88) 100%)}
+.scl{position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px)}
+.swp{position:absolute;left:0;right:0;height:120px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(0,255,65,.018),transparent);animation:swpa 11s linear infinite}
+@keyframes swpa{from{top:-120px}to{top:100%}}
+
+/* LAUNCH */
+.lnch{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transition:opacity .7s,transform .7s}
+.lnch.out{opacity:0;pointer-events:none;transform:scale(1.05)}
+.lgo{font-size:34px;font-weight:700;letter-spacing:.12em;color:#00ff41;text-align:center;text-shadow:0 0 40px rgba(0,255,65,.5),0 0 80px rgba(0,255,65,.15);line-height:1}
+.lgo em{color:#004d10;font-style:normal;font-weight:300}
+.lsub{font-size:9px;letter-spacing:.55em;color:#004d10;text-align:center}
+.ibtn{position:relative;padding:13px 48px;background:transparent;border:1px solid #00ff41;color:#00ff41;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.28em;cursor:pointer;overflow:hidden;transition:color .3s;text-shadow:0 0 8px rgba(0,255,65,.4)}
+.ibtn::before{content:'';position:absolute;inset:0;background:#00ff41;transform:translateX(-101%);transition:transform .38s cubic-bezier(.4,0,.2,1)}
+.ibtn:hover{color:#000;text-shadow:none}.ibtn:hover::before{transform:none}
+.ibtn s{position:relative;z-index:1;text-decoration:none}
+.lcre{font-size:9px;color:#002a08;letter-spacing:.08em;text-align:center;line-height:2.2}
+
+/* BOOT */
+.bt{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;padding:50px 80px;opacity:0;pointer-events:none;transition:opacity .4s}
+.bt.on{opacity:1;pointer-events:auto}
+.bl{font-size:11.5px;line-height:2.1;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .2s}
+.bl.v{opacity:1;transform:none}
+.bd{color:#002f0d}.bn{color:#007a20}.bo{color:#00cc33}.bb{color:#00ff41;text-shadow:0 0 10px rgba(0,255,65,.4)}.bw{color:#ccaa00}
+.bo::after{content:' ✓';color:#50fa7b;font-size:10px}.bw::after{content:' ⚠';color:#ccaa00;font-size:10px}
+.bpw{margin-top:22px;height:1px;background:#0a2a0d;overflow:hidden;opacity:0;transition:opacity .3s}
+.bpw.on{opacity:1}.bp{height:100%;background:linear-gradient(90deg,#004d10,#00ff41);width:0%;transition:width 1.9s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px rgba(0,255,65,.6)}
+.bfn{margin-top:24px;font-size:15px;letter-spacing:.42em;color:#00ff41;opacity:0;transition:opacity .6s;text-shadow:0 0 20px rgba(0,255,65,.6),0 0 40px rgba(0,255,65,.25)}
+.bfn.on{opacity:1}
+
+/* TERMINAL SHELL */
+.tw{position:absolute;inset:13px;z-index:30;background:#020a03;border:1px solid #0e3312;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:scale(.91) translateY(22px);pointer-events:none;transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1);box-shadow:inset 0 0 120px rgba(0,20,5,.8),0 0 0 1px rgba(0,255,65,.04)}
+.tw.on{opacity:1;transform:none;pointer-events:auto}
+
+/* TITLEBAR */
+.tbar{display:flex;align-items:center;padding:10px 16px;background:#010803;border-bottom:1px solid #0b2a0e;flex-shrink:0;position:relative}
+.tbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,65,.08),transparent)}
+.wc{display:flex;gap:7px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;cursor:pointer;transition:filter .2s}
+.dot:hover{filter:brightness(1.3)}
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+.ttl{flex:1;text-align:center;font-size:10px;letter-spacing:.26em;color:#1a6625;animation:glch 12s infinite}
+@keyframes glch{0%,92%,97%,100%{transform:none;color:#1a6625;text-shadow:none}93%{transform:translateX(2px);color:#ff79c6;text-shadow:0 0 6px #ff79c6}95%{transform:translateX(-1px);color:#8be9fd;text-shadow:0 0 6px #8be9fd}96%{transform:none;color:#1a6625}}
+.onl{display:flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.14em;color:#1a6625}
+.pd{width:6px;height:6px;border-radius:50%;background:#00ff41;box-shadow:0 0 5px rgba(0,255,65,.7);animation:pp 2.2s ease-in-out infinite}
+@keyframes pp{0%,100%{opacity:1;box-shadow:0 0 5px rgba(0,255,65,.7)}50%{opacity:.25;box-shadow:none}}
+
+/* LAYOUT */
+.mn{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sb{width:192px;background:#010603;border-right:1px solid #0b2a0e;display:flex;flex-direction:column;flex-shrink:0}
+.sbh{padding:11px 13px 8px;font-size:8.5px;letter-spacing:.32em;color:#0c3312;border-bottom:1px solid #071509}
+.sl{flex:1;overflow-y:auto;padding:4px 0}
+.sl::-webkit-scrollbar{width:2px}.sl::-webkit-scrollbar-thumb{background:#0b2a0e}
+.ss{padding:10px 13px;cursor:pointer;border-left:2px solid transparent;transition:all .15s;position:relative}
+.ss::before{content:'';position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(0,255,65,.04),transparent);transition:opacity .15s}
+.ss:hover::before{opacity:1}.ss:hover{border-left-color:#0e4a18}
+.ss.on{border-left-color:#00ff41}.ss.on::before{opacity:1}
+.ssd{font-size:8.5px;color:#0c3312;margin-bottom:3px;letter-spacing:.04em}
+.sst{font-size:11px;color:#1a6625;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.ssp{font-size:9.5px;color:#0c3312;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ss.on .sst{color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}.ss.on .ssp{color:#1a7a28}
+.ss.on .ssd{color:#1a6625}
+.sbf{padding:9px 12px;border-top:1px solid #071509}
+.nb{width:100%;padding:7px 10px;background:transparent;border:1px solid #0b2a0e;color:#1a6625;font-family:'Courier New',monospace;font-size:9.5px;letter-spacing:.12em;cursor:pointer;border-radius:3px;text-align:left;transition:all .18s}
+.nb:hover{border-color:#00aa2a;color:#00cc33;background:rgba(0,255,65,.03);box-shadow:0 0 12px rgba(0,255,65,.05)}
+
+/* TERMINAL AREA */
+.tm{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;position:relative}
+.tm::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(0,255,65,.015),transparent);pointer-events:none;z-index:0}
+
+.out{flex:1;overflow-y:auto;padding:18px 22px 10px;position:relative;z-index:1;scroll-behavior:smooth}
+.out::-webkit-scrollbar{width:3px}.out::-webkit-scrollbar-thumb{background:#0b2a0e;border-radius:2px}
+.out::-webkit-scrollbar-track{background:transparent}
+
+/* MESSAGES */
+.msg{margin-bottom:22px;position:relative}
+
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.tg{padding:2px 8px 3px;border-radius:2px;font-size:8.5px;letter-spacing:.18em;font-weight:700}
+.tgu{background:rgba(0,212,255,.06);color:#00d4ff;border:1px solid rgba(0,212,255,.18);text-shadow:0 0 8px rgba(0,212,255,.4)}
+.tga{background:rgba(0,255,65,.05);color:#00ff41;border:1px solid rgba(0,255,65,.14);text-shadow:0 0 8px rgba(0,255,65,.4)}
+.tgs{background:rgba(255,184,0,.05);color:#ffb800;border:1px solid rgba(255,184,0,.14);text-shadow:0 0 8px rgba(255,184,0,.3)}
+.mt{font-size:9px;color:#0c3312;letter-spacing:.06em}
+.mdv{width:1px;height:10px;background:#0b2a0e}
+
+.mc{word-break:break-word;font-size:12.5px;line-height:1.85;padding-left:2px}
+.mca{color:#00cc33}.mcu{color:#4fc3d4}.mcs{color:#1a3d1e;font-style:italic;font-size:11px;letter-spacing:.04em}
+
+/* Glow on AI messages */
+.msg.ai .mc{color:#00cc33}
+.msg.ai .mc strong{color:#00ff41;text-shadow:0 0 6px rgba(0,255,65,.4);font-weight:400}
+
+/* inline highlight */
+.hl{color:#00ff41;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,255,65,.3);cursor:pointer;transition:text-shadow .2s}
+.hl:hover{text-shadow:0 0 8px rgba(0,255,65,.5)}
+
+.sep{display:flex;align-items:center;gap:12px;margin:4px 0 18px;font-size:9px;letter-spacing:.22em;color:#081a0a}
+.sep::before,.sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#0b2a0e,transparent)}
+
+/* CODE BLOCK */
+.cbw{position:relative;margin:10px 0}
+.cbt{position:absolute;top:0;right:0;left:0;display:flex;align-items:center;padding:5px 12px 5px 14px;background:#01100a;border-bottom:1px solid #0b2a0e;border-radius:0 4px 0 0;border-left:2px solid #00ff41}
+.cbl{font-size:8.5px;color:#1a6625;letter-spacing:.16em;flex:1}
+.cbc{font-size:8.5px;color:#0c3312;cursor:pointer;letter-spacing:.08em;transition:color .15s}
+.cbc:hover{color:#00aa2a}
+.cb{background:#010f07;border:1px solid #0b2a0e;border-left:2px solid #00ff41;padding:32px 16px 14px 16px;border-radius:0 4px 4px 0;font-size:11px;line-height:1.85;overflow-x:auto;position:relative}
+.cb::-webkit-scrollbar{height:2px}.cb::-webkit-scrollbar-thumb{background:#0b2a0e}
+.kw{color:#ff79c6}.fn{color:#50fa7b;text-shadow:0 0 4px rgba(80,250,123,.2)}.sr{color:#f1fa8c}.cm{color:#234429;font-style:italic}.vr{color:#8be9fd}.nu{color:#bd93f9}
+.op{color:#ff79c6}.ty{color:#8be9fd}
+
+/* INPUT */
+.ir{border-top:1px solid #0b2a0e;padding:11px 22px;display:flex;align-items:center;gap:10px;background:#010803;flex-shrink:0;position:relative}
+.ir::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,65,.07),transparent)}
+.ps{color:#0c3312;font-size:11.5px;white-space:nowrap;letter-spacing:.04em}
+.pa{color:#00ff41;font-size:14px;text-shadow:0 0 8px rgba(0,255,65,.5);margin:0 4px}
+.it{color:#00aa2a;font-size:12.5px;flex:1;letter-spacing:.02em}
+.cur{display:inline-block;width:7px;height:14px;background:#00ff41;box-shadow:0 0 6px rgba(0,255,65,.8);animation:cb 1.1s step-end infinite;vertical-align:text-bottom;margin-left:1px}
+@keyframes cb{0%,100%{opacity:1}50%{opacity:0}}
+
+/* STATUS BAR */
+.sbar{display:flex;align-items:center;padding:5px 16px;background:#010803;border-top:1px solid #071509;font-size:9px;color:#0c3312;letter-spacing:.08em;flex-shrink:0;position:relative}
+.sbar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,65,.06),transparent)}
+.si{padding:0 13px;border-right:1px solid #071509;white-space:nowrap}
+.si:first-child{padding-left:0}.si.h{color:#1a7a28}.si.hh{color:#00aa2a;text-shadow:0 0 6px rgba(0,255,65,.25)}.si.r{margin-left:auto;border-right:none}
+.ctxb{display:inline-block;width:38px;height:5px;background:#071509;border-radius:3px;margin:0 5px;vertical-align:middle;overflow:hidden;position:relative;top:-1px}
+.ctxf{height:100%;width:1.4%;background:linear-gradient(90deg,#004d10,#00cc33);border-radius:3px;box-shadow:0 0 4px rgba(0,255,65,.4)}
+</style>
+
+<div class="w">
+  <canvas id="mc"></canvas>
+  <div class="vig"></div>
+  <div class="scl"></div>
+  <div class="swp"></div>
+
+  <!-- LAUNCH -->
+  <div class="lnch" id="lnch">
+    <div class="lgo">CLAUDE<em>/</em>TERMINAL</div>
+    <div class="lsub">NEURAL INTERFACE // v2.4.1</div>
+    <button class="ibtn" id="ibtn"><s>[ INITIALIZE SESSION ]</s></button>
+    <div class="lcre">claude-opus-4 · encrypted channel · context 200k<br>press initialize to begin</div>
+  </div>
+
+  <!-- BOOT -->
+  <div class="bt" id="bt">
+    <div class="bl bd" id="b0">CLAUDE TERMINAL BIOS v2.4.1 — ANTHROPIC 2025</div>
+    <div class="bl bn" id="b1">Loading neural interface kernel modules...</div>
+    <div class="bl bo" id="b2">CPU: Neural Processing Unit × 8 initialized</div>
+    <div class="bl bo" id="b3">Mounting encrypted conversation volumes</div>
+    <div class="bl bo" id="b4">Loading session index: 6 sessions found</div>
+    <div class="bl bo" id="b5">Establishing link to claude-opus-4</div>
+    <div class="bl bo" id="b6">Authenticating cryptographic identity</div>
+    <div class="bl bw" id="b7">Redis latency: 142ms — fallback mode ready</div>
+    <div class="bl bo" id="b8">Context window: 200,000 tokens available</div>
+    <div class="bl bb" id="b9">All systems nominal. Launching interface...</div>
+    <div class="bpw" id="bpw"><div class="bp" id="bp"></div></div>
+    <div class="bfn" id="bfn">WELCOME // CLAUDE TERMINAL</div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="tw" id="tw">
+    <div class="tbar">
+      <div class="wc">
+        <div class="dot dr" id="xbtn"></div>
+        <div class="dot dy"></div>
+        <div class="dot dg"></div>
+      </div>
+      <div class="ttl">// CLAUDE TERMINAL — auth middleware — session #4</div>
+      <div class="onl"><div class="pd"></div>ONLINE</div>
+    </div>
+
+    <div class="mn">
+      <!-- SIDEBAR -->
+      <div class="sb">
+        <div class="sbh">// SESSIONS</div>
+        <div class="sl">
+          <div class="ss on"><div class="ssd">2025.04.03 · 14:23</div><div class="sst">auth middleware</div><div class="ssp">JWT refresh tokens...</div></div>
+          <div class="ss"><div class="ssd">2025.04.02 · 09:51</div><div class="sst">deploy pipeline</div><div class="ssp">docker build fails...</div></div>
+          <div class="ss"><div class="ssd">2025.04.01 · 16:07</div><div class="sst">db schema design</div><div class="ssp">users + roles ERD...</div></div>
+          <div class="ss"><div class="ssd">2025.03.31 · 11:44</div><div class="sst">perf audit API</div><div class="ssp">n+1 query issues...</div></div>
+          <div class="ss"><div class="ssd">2025.03.29 · 18:22</div><div class="sst">websocket server</div><div class="ssp">reconnect backoff...</div></div>
+          <div class="ss"><div class="ssd">2025.03.28 · 10:15</div><div class="sst">rate limiter</div><div class="ssp">redis sliding window...</div></div>
+        </div>
+        <div class="sbf"><button class="nb">＋ new session</button></div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="tm">
+        <div class="out" id="out">
+
+          <div class="msg">
+            <div class="mh"><span class="tg tgs">SYS</span><div class="mdv"></div><span class="mt">2025.04.03 · 14:23:01</span></div>
+            <div class="mc mcs">session initialized · claude-opus-4 · ctx 200k · tools enabled: filesystem, bash, git, search</div>
+          </div>
+
+          <div class="sep">· · ·</div>
+
+          <div class="msg">
+            <div class="mh"><span class="tg tgu">YOU</span><div class="mdv"></div><span class="mt">14:23:14</span></div>
+            <div class="mc mcu">can you refactor the auth middleware to use JWT refresh tokens? current impl is in /src/middleware/auth.js</div>
+          </div>
+
+          <div class="msg ai">
+            <div class="mh"><span class="tg tga">CLAUDE</span><div class="mdv"></div><span class="mt">14:23:18</span><span class="mt" style="margin-left:auto;color:#071509">↳ 0.4s · 312 tok</span></div>
+            <div class="mc mca">
+              Reading <span class="hl">/src/middleware/auth.js</span> — no refresh token path found. The current impl only handles access token verification with no rotation logic. Here's a complete rewrite with dual-token rotation and silent refresh:
+              <div class="cbw">
+                <div class="cbt"><span class="cbl">javascript · middleware/auth.js</span><span class="cbc">copy</span></div>
+                <div class="cb"><span class="cm">// JWT with refresh token rotation + revocation via Redis</span>
+<span class="kw">import</span> jwt <span class="kw">from</span> <span class="sr">'jsonwebtoken'</span>
+<span class="kw">import</span> { redis } <span class="kw">from</span> <span class="sr">'../lib/cache'</span>
+
+<span class="kw">const</span> <span class="vr">ACCESS_TTL</span>  = <span class="sr">'15m'</span>
+<span class="kw">const</span> <span class="vr">REFRESH_TTL</span> = <span class="sr">'7d'</span>
+
+<span class="kw">export const</span> <span class="fn">verifyToken</span> = <span class="kw">async</span> (req, res, next) <span class="op">=></span> {
+  <span class="kw">const</span> { <span class="vr">token</span>, <span class="vr">refreshToken</span> } = req.cookies
+  <span class="kw">try</span> {
+    req.user = jwt.<span class="fn">verify</span>(token, process.env.<span class="vr">JWT_SECRET</span>)
+    <span class="kw">return</span> <span class="fn">next</span>()
+  } <span class="kw">catch</span> (err) {
+    <span class="kw">if</span> (err.name <span class="op">!==</span> <span class="sr">'TokenExpiredError'</span>) <span class="kw">throw</span> err
+    <span class="cm">// access expired — attempt silent refresh</span>
+    <span class="kw">const</span> <span class="vr">payload</span>  = jwt.<span class="fn">verify</span>(refreshToken, process.env.<span class="vr">REFRESH_SECRET</span>)
+    <span class="kw">const</span> <span class="vr">revoked</span>  = <span class="kw">await</span> redis.<span class="fn">get</span>(<span class="sr">`revoked:<span class="vr">${payload.jti}</span>`</span>)
+    <span class="kw">if</span> (revoked) <span class="kw">return</span> res.<span class="fn">status</span>(<span class="nu">401</span>).<span class="fn">json</span>({ error: <span class="sr">'session revoked'</span> })
+    <span class="cm">// rotate — mark used refresh token as invalid</span>
+    <span class="kw">await</span> redis.<span class="fn">setex</span>(<span class="sr">`revoked:<span class="vr">${payload.jti}</span>`</span>, <span class="nu">604800</span>, <span class="sr">'1'</span>)
+    <span class="kw">const</span> <span class="vr">newAccess</span> = jwt.<span class="fn">sign</span>(
+      { id: payload.id, role: payload.role },
+      process.env.<span class="vr">JWT_SECRET</span>,
+      { expiresIn: <span class="vr">ACCESS_TTL</span> }
+    )
+    res.<span class="fn">cookie</span>(<span class="sr">'token'</span>, newAccess, {
+      httpOnly: <span class="kw">true</span>, secure: <span class="kw">true</span>, sameSite: <span class="sr">'strict'</span>
+    })
+    req.user = payload
+    <span class="fn">next</span>()
+  }
+}</div>
+              </div>
+              Token rotation on every refresh — used tokens are blacklisted instantly in Redis. Want me to also add the <strong>cleanup cron job</strong> and <strong>graceful Redis fallback</strong>?
+            </div>
+          </div>
+
+          <div class="msg">
+            <div class="mh"><span class="tg tgu">YOU</span><div class="mdv"></div><span class="mt">14:25:03</span></div>
+            <div class="mc mcu">yes both — and add rate limiting to the refresh endpoint itself</div>
+          </div>
+
+          <div class="msg ai">
+            <div class="mh"><span class="tg tga">CLAUDE</span><div class="mdv"></div><span class="mt">14:25:09</span><span class="mt" style="margin-left:auto;color:#071509">↳ 0.6s · 541 tok</span></div>
+            <div class="mc mca">
+              On it. Three additions — in-memory LRU circuit breaker for Redis downtime, sliding window rate limiter on <span class="hl">/auth/refresh</span>, and a cleanup cron that purges expired revocation keys to keep Redis lean. Writing to <span class="hl">/src/middleware/</span>...
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ir">
+          <span class="ps">claude@terminal:~</span>
+          <span class="pa">❯</span>
+          <span class="it">also write the unit tests for the new middleware<span class="cur"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sbar">
+      <span class="si hh">claude-opus-4</span>
+      <span class="si h">ctx: 2,847 / 200k <span class="ctxb"><span class="ctxf"></span></span></span>
+      <span class="si">session #4</span>
+      <span class="si">4 msgs · 853 tok</span>
+      <span class="si r">2025.04.03 · 14:25:09</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const cv=document.getElementById('mc'),cx=cv.getContext('2d'),wr=document.querySelector('.w');
+function rs(){cv.width=wr.offsetWidth;cv.height=wr.offsetHeight}rs();
+let drops=Array(Math.floor(cv.width/14)).fill(0).map(()=>Math.random()*-140);
+const ch='アイウエオカキクケコサシスセソタチツテトナ01234567890ABCDEFアイウ∑∆∏∫≈≠';
+function dr(){
+  cx.fillStyle='rgba(0,1,0,.045)';cx.fillRect(0,0,cv.width,cv.height);
+  cx.font='14px monospace';
+  drops.forEach((y,i)=>{
+    const c=ch[Math.floor(Math.random()*ch.length)];
+    const bright=Math.random()>.965;
+    const mid=Math.random()>.85;
+    cx.fillStyle=bright?'#aaffbb':mid?'#007a20':'#003a0e';
+    cx.globalAlpha=bright?.85:mid?.35:.18;
+    cx.fillText(c,i*14,y*14);
+    cx.globalAlpha=1;
+    if(y*14>cv.height&&Math.random()>.973)drops[i]=0;
+    drops[i]+=.48;
+  });
+}
+setInterval(dr,42);
+
+const lnch=document.getElementById('lnch'),bt=document.getElementById('bt'),tw=document.getElementById('tw');
+const seq=[['b0',0],['b1',200],['b2',440],['b3',680],['b4',900],['b5',1140],['b6',1380],['b7',1590],['b8',1840],['b9',2080]];
+
+document.getElementById('ibtn').addEventListener('click',()=>{
+  lnch.classList.add('out');
+  setTimeout(()=>{
+    bt.classList.add('on');
+    seq.forEach(([id,d])=>setTimeout(()=>document.getElementById(id)?.classList.add('v'),d));
+    setTimeout(()=>{const bpw=document.getElementById('bpw');bpw.classList.add('on');setTimeout(()=>document.getElementById('bp').style.width='100%',60);},2260);
+    setTimeout(()=>document.getElementById('bfn').classList.add('on'),2870);
+    setTimeout(()=>{
+      bt.style.transition='opacity .45s';bt.style.opacity='0';
+      setTimeout(()=>{
+        bt.classList.remove('on');bt.style.opacity='';bt.style.transition='';
+        tw.classList.add('on');
+        setTimeout(()=>document.getElementById('out').scrollTop=9999,80);
+      },460);
+    },3400);
+  },640);
+});
+
+document.getElementById('xbtn').addEventListener('click',()=>{
+  tw.classList.remove('on');
+  setTimeout(()=>{
+    seq.forEach(([id])=>document.getElementById(id)?.classList.remove('v'));
+    ['bpw','bfn'].forEach(id=>document.getElementById(id)?.classList.remove('on'));
+    const bp=document.getElementById('bp');
+    bp.style.transition='none';bp.style.width='0%';
+    setTimeout(()=>bp.style.transition='',80);
+    lnch.classList.remove('out');
+  },500);
+});
+
+document.querySelectorAll('.ss').forEach(s=>{
+  s.addEventListener('click',()=>{
+    document.querySelectorAll('.ss').forEach(x=>x.classList.remove('on'));
+    s.classList.add('on');
+  });
+});
+</script>
